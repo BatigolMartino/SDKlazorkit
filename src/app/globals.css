@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables */
+:root {
+  --background: 15 23 42;
+  --foreground: 248 250 252;
+  --primary: 14 165 233;
+  --accent: 217 70 239;
+  --solana-purple: 153 69 255;
+  --solana-green: 20 241 149;
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-slate-700;
+  }
+
+  body {
+    @apply bg-slate-900 text-slate-50 antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(153, 69, 255, 0.1), transparent);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Component Utilities */
+@layer components {
+
+  /* Glass Card Effect */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 50%,
+        transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #0ea5e9, #d946ef, #9945FF);
+  }
+
+  .gradient-text-solana {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #9945FF, #14F195);
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply relative overflow-hidden rounded-xl px-6 py-3 font-medium text-white transition-all duration-300;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border border-white/20 bg-white/5 px-6 py-3 font-medium text-white backdrop-blur-sm transition-all duration-300;
+  }
+
+  .btn-secondary:hover {
+    @apply border-white/40 bg-white/10;
+  }
+
+  /* Input Styles */
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-slate-400 backdrop-blur-sm transition-all duration-200;
+  }
+
+  .input-field:focus {
+    @apply border-primary-500 outline-none ring-2 ring-primary-500/20;
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.3);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 30px rgba(217, 70, 239, 0.3);
+  }
+
+  .glow-solana {
+    box-shadow: 0 0 30px rgba(153, 69, 255, 0.3);
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply h-2 w-2 rounded-full;
+  }
+
+  .status-dot.connected {
+    @apply bg-green-400;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+  }
+
+  .status-dot.disconnected {
+    @apply bg-slate-400;
+  }
+
+  .status-dot.loading {
+    @apply animate-pulse bg-yellow-400;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-balance {
+    /* Fallback for older browsers */
+    word-break: normal;
+    overflow-wrap: break-word;
+    white-space: normal;
+
+    /* Modern browsers */
+    @supports (text-wrap: balance) {
+      text-wrap: balance;
+    }
+  }
+
+  /* Shimmer Effect for Loading */
+  .shimmer {
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+
+    @supports (scrollbar-width: none) {
+      scrollbar-width: none;
+      /* Firefox */
+    }
+  }
+
+  /* Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Card glass overlay effect - extracted from inline styles */
+  .card-glass-overlay {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        transparent 50%,
+        transparent 100%);
+  }
+}
